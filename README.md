@@ -1,6 +1,6 @@
 # Path of Exile 2 tools
 
-A small overlay for Path of Exile 2: a campaign guide for one build, the price of an item, and a quick "is it better for me?".
+A small overlay for Path of Exile 2: a campaign guide for one build, and the price of an item.
 
 **[Download the latest version](../../releases/latest)** (Windows, 8 MB)
 
@@ -24,7 +24,7 @@ It also puts two things in `Documents\My Games\Path of Exile 2`: six passive tre
 |---|---|
 | `F6` | Show or hide the card of the guide |
 | `Ctrl + F6` | My build |
-| `Ctrl + G` | Mouse on an item: put it on, or keep yours? |
+| `Ctrl + G` | Mouse on an item: is it part of your build? For a rare item: its figures, and you decide. |
 | `Ctrl + D` | Price of the item |
 | `Ctrl + Alt + D` | Price of the item, and the panel stays open |
 | `Shift + Space` | Settings: size, keys, language, and the tours again |
