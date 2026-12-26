@@ -14,15 +14,15 @@ A small overlay for Path of Exile 2: a campaign guide for one build, and the pri
 
 ## A new version
 
-1. Right-click the icon near the clock, **Quit**.
-2. Double-click the new zip, open its folder `PoE2-Tools`, and copy `PoE2-Tools.exe` over the old one, in the folder that you kept.
-3. Start `PoE2-Tools.exe` again. Your settings and your progress stay.
+When you are in a town or in your hideout, a card says what is new. Click **Update**: the tool changes in a few seconds, the game stays open, your settings and your progress stay. A new version is only taken when it is signed, and the one you had comes back by itself if the new one does not start.
+
+**From 1.0 or 1.1**, once by hand: right-click the icon near the clock, **Quit**. Double-click the new zip, open its folder `PoE2-Tools`, and copy `PoE2-Tools.exe` over the old one, in the folder that you kept. Start it again.
 
 ## The campaign guide
 
-Made for a Duelist who plays Eviscerate, from level 1 to the first maps. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done.
+Made for a Duelist who plays Eviscerate, from level 1 to the maps and the final build. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done. Mouse on a gem: its name. On a rare: what to look for at your level.
 
-It also puts two things in `Documents\My Games\Path of Exile 2`: six passive tree guides for the Build Planner of the game, and a loot filter, `Campaign - Eviscerate`.
+It also puts two things in `Documents\My Games\Path of Exile 2`: eight passive tree guides for the Build Planner of the game, and five loot filters, each one stricter. The first one is `Campaign - Eviscerate`. A card says when to take the next one, and one click does it. If the game answers "Failed to load Item Filter", open its Options, tab Game, once: it reads the folder again. Then click again, or pick the filter there.
 
 ## The keys
 
@@ -41,7 +41,7 @@ If Exiled Exchange 2 is running, it holds some of these keys: close it, or chang
 
 ## What it does, and what it does not
 
-It reads the log file that the game writes, and the item that you ask about (the same copy as `Ctrl + C`). It does not read the memory of the game, and it never plays for you. It goes online only for the prices: the official trade site and poe.ninja. Your settings stay on your PC.
+It reads the log file that the game writes, and the item that you ask about (the same copy as `Ctrl + C`). It does not read the memory of the game, and it never plays for you. It goes online for the prices (the official trade site and poe.ninja), and to see if there is a new version on this page. To stop the second one: `update_automatic = no` in `data\settings.txt`. Your settings stay on your PC.
 
 To remove it: quit from the icon, then delete its folder.
 
