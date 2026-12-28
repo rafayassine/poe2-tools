@@ -1,52 +1,105 @@
 # Path of Exile 2 tools
 
-A small overlay for Path of Exile 2: a campaign guide for one build, and the price of an item.
+One overlay for Path of Exile 2: what to do in the campaign, what your maps give, what your stash is worth, what to sell, your build, and the price of any item. No account to create, no AI: every figure says where it comes from and when it was read.
 
-**[Download the latest version](../../releases/latest)** (Windows, 8 MB)
+**[Download the latest version](../../releases/latest)** (Windows)
+
+![The menu, page Strategy](images/strategy.png)
 
 ## Install
 
 1. Right-click the zip, **Extract All**, in a folder that you keep. Do not start the program from inside the zip.
 2. Double-click `PoE2-Tools.exe`. An icon shows up near the clock, maybe under the arrow `^`.
    Windows may say "Windows protected your PC": the program is new and not signed. If you trust the person who gave it to you: **More info**, then **Run anyway**. Never turn your antivirus off for it.
-3. In the game: **Options, Graphics, Windowed Fullscreen**. The game must be in English.
+3. In the game: **Options, Graphics, Windowed Fullscreen**. The game must be in English. The map tracker needs a screen of 1920 × 1080.
 4. Enter the game with your character. A short tour starts by itself, and you can close it.
 
-## A new version
+**You already have it?** In a town or in your hideout, a card says what is new. Click **Update**: the game stays open, your settings and your progress stay.
 
-When you are in a town or in your hideout, a card says what is new. Click **Update**: the tool changes in a few seconds, the game stays open, your settings and your progress stay. A new version is only taken when it is signed, and the one you had comes back by itself if the new one does not start.
+**The whole guide comes with it**, in English and in French: click the icon near the clock, then **How it works**. It opens in your browser, without the internet.
 
-**From 1.0 or 1.1**, once by hand: right-click the icon near the clock, **Quit**. Double-click the new zip, open its folder `PoE2-Tools`, and copy `PoE2-Tools.exe` over the old one, in the folder that you kept. Start it again.
+## One menu: `Shift + Space`
+
+### Strategy
+
+What to buy, which map to run, how to play it, and what to take as a reward, step by step. You can paste the strategy of somebody else: it is only text.
+
+### Build
+
+![The page Build](images/build.png)
+
+Your character, calculated by Path of Building, which comes with the tool: what is missing, what each item brings, and which stats would help the most. **Update my build** says how to give it your character. `Ctrl + G` on an item tries it on the same character, and on a waystone it says what the mods cost you.
+
+![Ctrl + G on a waystone](images/waystone.png)
+
+### Your maps
+
+A counter in the corner says what each map gave you, and how long it took. It compares your bag before and after the map, then your stash has the last word: when you open a tab, what is in it is checked item by item. When something was not seen, it says "at least" instead of guessing.
+
+### Stash
+
+![The page Stash](images/stash.png)
+
+Open your currency, omen, fragment or essence tabs in the game: they are read on your screen, without any search. Each tab has the date of its last reading, and the page says which ones to open again. "Read my stash" asks the trade site for your other public tabs.
+
+### Trade
+
+![The page Trade, tab by tab](images/tab-by-tab.png)
+
+It looks up your rare items on the trade site, slowly enough not to block your own searches, and tells what to sell, what to keep and what goes to the vendor. **Light up** puts a ring around these items in your real stash.
+
+### Loot filter
+
+![The page Loot filter](images/loot-filter.png)
+
+Start from a filter, then hide what is worth less than you want, at the prices of now. Copy an item in the game to always show it, or always hide it.
+
+## The price of an item: `Ctrl + D`
+
+![A price check](images/price-check.png)
+
+Choose the stats that matter and those to avoid, the item level, the sockets. **Copy regex** gives the same search for the box of your stash.
+
+`F4`, stash open: the good waystones and tablets light up, as you chose in the settings.
+
+![The settings of the maps](images/maps-settings.png)
 
 ## The campaign guide
 
-Made for a Duelist who plays Eviscerate, from level 1 to the maps and the final build. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done. Mouse on a gem: its name. On a rare: what to look for at your level.
+![A card of the guide](images/guide.png)
 
-It also puts two things in `Documents\My Games\Path of Exile 2`: eight passive tree guides for the Build Planner of the game, and five loot filters, each one stricter. The first one is `Campaign - Eviscerate`. A card says when to take the next one, and one click does it. If the game answers "Failed to load Item Filter", open its Options, tab Game, once: it reads the folder again. Then click again, or pick the filter there.
+Made for a Duelist who plays Eviscerate, from level 1 to the maps and the final build. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done.
+
+![My build at level 17](images/my-build.png)
+
+![The passive tree](images/passive-tree.png)
+
+It also puts two things in `Documents\My Games\Path of Exile 2`: eight passive tree guides for the Build Planner of the game, and five loot filters, each one stricter. If the game answers "Failed to load Item Filter", open its Options, tab Game, once: it reads the folder again.
 
 ## The keys
 
 | Key | What it does |
 |---|---|
+| `Shift + Space` | The menu, with the settings |
+| `Ctrl + D` | Price of the item under the mouse |
+| `Ctrl + Alt + D` | The same, and the panel stays open |
+| `Ctrl + G` | Is this item better than yours? On a waystone: what its mods cost you |
+| `F4` | Stash open: light up the good waystones and tablets |
 | `F6` | Show or hide the card of the guide |
 | `Ctrl + F6` | My build |
-| `Ctrl + G` | Mouse on an item: is it part of your build? For a rare item: its figures, and you decide. |
-| `Ctrl + D` | Price of the item |
-| `Ctrl + Alt + D` | Price of the item, and the panel stays open |
-| `Shift + Space` | Settings: place of the guide, size, keys, language, and the tours again |
 | `F5` | Go to your hideout |
 | `F9` | Back to the characters |
 
-If Exiled Exchange 2 is running, it holds some of these keys: close it, or change the keys in the settings.
+`Shift + Space` does not answer? Right-click the icon near the clock, then **Open the menu**. If Exiled Exchange 2 is running, it holds some of these keys: close it, or change the keys in the settings.
 
 ## What it does, and what it does not
 
-It reads the log file that the game writes, and the item that you ask about (the same copy as `Ctrl + C`). It does not read the memory of the game, and it never plays for you. It goes online for the prices (the official trade site and poe.ninja), and to see if there is a new version on this page. To stop the second one: `update_automatic = no` in `data\settings.txt`. Your settings stay on your PC.
+It reads the log file that the game writes, the item that you ask about (the same copy as `Ctrl + C`), and one picture of your screen when you click in your hideout. It does not read the memory of the game, and it never plays, buys or sells for you. It goes online for the prices (the official trade site and poe.ninja), and to see if there is a new version on this page. To stop the second one: `update_automatic = no` in `data\settings.txt`. Your settings, your maps and the pictures stay on your PC.
 
 To remove it: quit from the icon, then delete its folder.
 
 ## Thanks
 
-The campaign build comes from FGKorbyn21's guide on Mobalytics. Item lists and trade searches: Exiled Exchange 2 (MIT). Loot filter: NeverSink (MIT). Prices: poe.ninja. Font: Fontin, by Jos Buivenga (exljbris). The licences are in the zip.
+The campaign build comes from FGKorbyn21's guide on Mobalytics. Calculations: Path of Building Community (MIT). Item lists and trade searches: Exiled Exchange 2 (MIT). Loot filter: NeverSink (MIT). Prices: poe.ninja. Font: Fontin, by Jos Buivenga (exljbris). The licences are in the zip.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
