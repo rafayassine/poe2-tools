@@ -178,6 +178,7 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
   .hero .wide, .two { grid-template-columns: minmax(0, 1fr) !important; }
   .hero .wide { gap: 44px; padding-block: 44px 72px; min-height: 0; }
   .hero::before { display: none; }
+  .hero .slogan { font-size: min(25px, calc((100vw - 40px) / 14.2)); }
   .loot { position: relative; }
   .loot::before { content: ""; position: absolute; z-index: -1; inset: -34px calc(50% - 50vw) -64px; background: linear-gradient(var(--page), transparent 80px calc(100% - 80px), var(--page)), url(images/stash-floor.webp) 86% 40% / cover; }
   .loot { display: flex; flex-wrap: wrap; gap: 11px; }
