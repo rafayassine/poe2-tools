@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sane Exile, an overlay for Path of Exile 2</title>
+<meta name="description" content="Prices, loot, your stash, your build and the campaign, in one overlay over Path of Exile 2. Free, for Windows.">
+<meta property="og:title" content="Sane Exile">
+<meta property="og:description" content="Still sane, exile? Now you are. A free overlay for Path of Exile 2.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rafayassine.github.io/sane-exile/images/share.jpg">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%230b0a09' stroke='%23d6bd7c' stroke-width='2.5'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%23d6bd7c'/%3E%3C/svg%3E">
+<style>
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
+@font-face { font-family: Fontin; src: url(fonts/Fontin-Regular.ttf); font-display: swap; }
+@font-face { font-family: Fontin; font-weight: bold; src: url(fonts/Fontin-Bold.ttf); font-display: swap; }
+@font-face { font-family: "Fontin caps"; src: url(fonts/Fontin-SmallCaps.ttf); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --page: #0b0a09; --raised: #14120f; --edge: #2a2419; --rim: #4a3f29;
+  --strong: #ece5d3; --plain: #c6beac; --quiet: #9a9281;
+  --gold: #d6bd7c; --good: #8fcf7f;
+  --caps: "Fontin caps", Fontin, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); color: var(--plain); font: 19px/1.55 Fontin, Georgia, serif; scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: var(--strong); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wide { width: min(1180px, 100% - 48px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--caps); font-weight: normal; color: var(--gold); text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.12; }
+h3 { font-size: 25px; line-height: 1.2; }
+p { margin: 0; max-width: 34em; text-wrap: pretty; }
+kbd { font: inherit; color: var(--strong); background: var(--raised); border: 1px solid var(--rim); border-bottom-width: 3px; border-radius: 4px; padding: 1px 10px 2px; white-space: nowrap; }
+
+/* The top */
+.bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 32px; padding-block: 22px; }
+.brand { font: 27px/1 var(--caps); color: var(--gold); text-decoration: none; margin-right: auto; }
+.bar a:not(.brand) { color: var(--plain); text-decoration: none; padding-block: 8px; }
+.bar a:not(.brand):hover { color: var(--gold); }
+
+.hero { position: relative; isolation: isolate; overflow-x: clip; }
+.tree { position: absolute; z-index: -1; width: 1500px; height: 1500px; left: calc(50% - 390px); top: -400px; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent 20%, #000 46%), radial-gradient(circle, #000 35%, transparent 70%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 20%, #000 46%), radial-gradient(circle, #000 35%, transparent 70%); mask-composite: intersect; }
+.tree img { position: absolute; inset: 0; opacity: .3; }
+.tree svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tree path { fill: none; stroke: #f0d48c; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; filter: drop-shadow(0 0 5px #d6a33c); animation: lit 2.6s .2s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes lit { from { stroke-dashoffset: 100; opacity: 0; } to { stroke-dashoffset: 0; opacity: .95; } }
+.say { padding: clamp(40px, 6vw, 84px) 0 clamp(40px, 5vw, 64px); max-width: 640px; }
+h1 { font-size: clamp(40px, 6.2vw, 72px); line-height: 1.08; color: var(--strong); }
+h1 span { display: block; color: var(--quiet); }
+.say p { font-size: 22px; line-height: 1.45; margin-top: 22px; max-width: 26em; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 34px; }
+.gold { display: inline-block; font-weight: bold; font-size: 20px; line-height: 1; color: #1b1407; text-decoration: none; padding: 17px 30px 18px;
+  background: linear-gradient(#e9cf8d, #b08d47); border: 1px solid #f3dfa9;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px); }
+.gold:hover { color: #1b1407; background: linear-gradient(#f6e0a5, #c39f55); }
+.gold:active { transform: translateY(1px); }
+.quiet { color: var(--quiet); font-size: 17px; }
+
+/* The menu of the tool: its own names are the buttons */
+.tool { position: relative; max-width: 1180px; margin-inline: auto; }
+.shots { position: relative; aspect-ratio: 1266 / 831; filter: drop-shadow(0 30px 60px #000c); transition: opacity .18s; }
+.shots img { position: absolute; inset: 0; width: 100%; visibility: hidden; }
+.shots img.on { visibility: visible; }
+.tool.closed .shots { opacity: 0; pointer-events: none; }
+.names { position: absolute; z-index: 1; left: 1.35%; top: 14.4%; width: 16.7%; height: 28.2%; display: grid; grid-template-rows: repeat(5, 1fr); }
+.names button { font-size: 0; background: none; border: 0; padding: 0; cursor: pointer; border-left: 3px solid transparent; }
+.names button:hover:not([aria-selected=true]) { background: linear-gradient(90deg, #d6bd7c2e, transparent); border-left-color: #d6bd7c88; }
+.told { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: baseline; margin-top: 26px; min-height: 60px; }
+.told p { color: var(--plain); max-width: none; }
+.told .quiet { white-space: nowrap; }
+
+/* The parts */
+.part { padding-top: clamp(84px, 11vw, 148px); }
+.part > p, .part header p { margin-top: 14px; font-size: 21px; line-height: 1.5; }
+.count { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 72px; align-items: center; }
+.count ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+.count li { display: grid; gap: 12px; }
+.count .quiet b { color: var(--strong); font-weight: normal; }
+.keys { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 88px; margin-top: 52px; }
+.keys section + section { margin-top: 72px; }
+.keys kbd { font-size: 23px; padding: 5px 16px 6px; }
+.keys h3 { margin-top: 20px; }
+.keys p { margin: 8px 0 24px; }
+.level { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: end; }
+.level img:first-child { justify-self: end; }
+.build { margin-top: 40px; }
+.never { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; }
+.never dl { margin: 0; border-top: 1px solid var(--edge); }
+.never div { padding: 17px 0; border-bottom: 1px solid var(--edge); }
+.never dt { color: var(--strong); font-size: 21px; }
+.never dd { margin: 3px 0 0; color: var(--quiet); }
+.steps { list-style: none; counter-reset: step; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); font: 44px/1 var(--caps); color: var(--gold); display: block; margin-bottom: 12px; }
+.steps b { color: var(--strong); }
+.install .get { margin-top: 48px; }
+footer { margin-top: clamp(84px, 11vw, 148px); border-top: 1px solid var(--edge); padding: 34px 0 56px; color: var(--quiet); font-size: 16px; }
+footer p { max-width: 62em; }
+footer p + p { margin-top: 10px; }
+footer a { color: var(--plain); }
+
+@media (max-width: 860px) {
+  html { font-size: 18px; }
+  .bar { gap: 20px; flex-wrap: wrap; }
+  .tree { left: -20%; top: -260px; width: 1100px; height: 1100px; }
+  .tree img { opacity: .16; } .tree path { animation-name: faint; }
+  .count, .level, .never { grid-template-columns: minmax(0, 1fr); }
+  .level img:first-child { justify-self: start; }
+  .keys { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Too small to be touched on the picture: the names go above. The picture is cut on its page, and slides to stay readable. */
+  .shots { overflow: auto hidden; aspect-ratio: auto; height: 476px; filter: none; border: 1px solid var(--rim); }
+  .shots img { inset: -50px auto auto -168px; width: 920px; max-width: none; }
+  .names { position: static; width: auto; height: auto; display: flex; flex-wrap: wrap; gap: 4px clamp(13px, 4vw, 28px); margin-bottom: 14px; }
+  .names button { font: 17px/1 Fontin, Georgia, serif; color: var(--plain); padding: 13px 0; border: 0; border-bottom: 2px solid transparent; }
+  .names button[aria-selected=true] { color: var(--strong); border-color: var(--gold); }
+  .told { grid-template-columns: minmax(0, 1fr); margin-top: 18px; } .told .quiet { display: none; }
+}
+@keyframes faint { from { stroke-dashoffset: 100; opacity: 0; } to { stroke-dashoffset: 0; opacity: .45; } }
+@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .wide { width: calc(100% - 36px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, .tree path { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="tree" aria-hidden="true">
+<img src="images/tree.webp" width="1500" height="1500" alt="">
+<svg viewBox="0 0 1500 1500"><path pathLength="100" d="M855 1238L855 1222M855 1238L869 1242M855 1238L841 1242M351 1267L351 1253M830 1045L830 1073M830 1045L826 1037M830 1045L855 1059M769 877L774 886M769 877L758 847M544 1461L553 1454M855 1276L855 1290M855 1276L860 1257M750 1372L750 1398M750 1372L750 1330M750 1372L672 1372M750 1372L817 1372M301 1157L255 1112M301 1157L279 1157M301 1157L347 1204M251 1026L247 1010M251 1026L249 1039M628 1133L633 1146M673 1016L738 1016M673 1016L664 976M347 1222L337 1231M347 1222L347 1204M782 939L775 909M782 939L787 950M603 1372L589 1386M603 1372L672 1372M603 1372L560 1353M979 1195L971 1209M919 1133L924 1141M919 1133L932 1146M699 1055L692 1062M699 1055L706 1048M904 1242L897 1230M904 1242L914 1259M841 1262L841 1242M869 1262L869 1242M869 1262L860 1257M760 962L758 972M760 962L758 953M337 1231L347 1241M1163 988L1136 973M1163 988L1236 1031M247 1010L234 1017M987 1209L1006 1195M987 1209L971 1209M776 896L775 909M776 896L774 886M858 1007L891 995M858 1007L826 1016M822 1050L830 1073M822 1050L826 1037M758 972L763 1016M728 1025L738 1016M728 1025L719 1035M1016 859L1006 849M437 1247L425 1251M437 1247L441 1260M945 1088L941 1104M945 1088L927 1057M647 1152L667 1153M647 1152L633 1146M352 980L323 930M352 980L406 948M352 980L305 1008M393 1308L393 1293M936 1173L934 1158M936 1173L907 1190M825 973L835 977M825 973L821 963M825 973L826 1016M1025 1314L1066 1297M1025 1314L967 1341M376 1253L363 1246M376 1253L393 1253M316 1025L301 1025M316 1025L305 1008M356 1231L347 1241M296 1045L294 1034M993 860L1006 849M993 860L973 853M910 962L891 995M910 962L931 927M1341 1087L1329 1089M1337 1051L1332 1063M904 1223L897 1215M904 1223L918 1239M1066 1297L1029 1233M717 1417L743 1423M717 1417L736 1436M855 1222L884 1222M855 1222L812 1222M951 892L996 892M951 892L931 927M249 1039L209 1062M249 1039L305 1008M750 1152L667 1153M750 1152L750 1101M750 1152L750 1222M436 1295L506 1328M436 1295L454 1264M436 1295L393 1253M393 1284L393 1269M393 1284L393 1293M1332 1063L1324 1073M1332 1063L1297 1066M672 1396L655 1406M672 1396L672 1372M667 1153L654 1139M1006 1195L1029 1233M884 1222L897 1230M884 1222L888 1233M891 995L927 1057M934 1158L932 1146M255 1112L209 1062M1136 973L1073 937M996 892L973 853M996 892L1034 914M506 1328L560 1353M454 1264L441 1260M738 1016L750 1051M1324 1073L1329 1089M655 1406L655 1425M234 997L234 1017M340 926L343 902M340 926L323 930M647 1133L654 1139M897 1230L897 1215M712 1042L719 1035M712 1042L706 1048M948 1113L941 1104M948 1113L943 1121M939 1113L943 1121M1297 1066L1236 1031M757 1448L750 1474M398 912L398 921M1073 937L1034 914M301 1025L294 1034M664 976L652 963M662 1338L672 1372M428 1263L425 1251M383 1279L393 1269M383 1279L379 1289M553 1454L559 1445M553 1454L567 1463M406 936L398 921M406 936L406 948M907 1190L897 1215M404 1279L393 1269M404 1279L408 1289M393 1269L393 1253M786 962L780 973M786 962L787 950M845 973L835 977M363 1246L351 1253M888 1233L894 1252M743 1423L750 1398M780 973L763 1016M736 1436L717 1455M410 1298L408 1289M343 902L362 910M775 909L758 953M743 1448L717 1455M743 1448L750 1474M589 1386L587 1396M377 1298L379 1289M750 1101L750 1051M763 1016L826 1016M763 1016L750 1051M838 1040L826 1037M838 1040L855 1059M967 1341L897 1372M393 1253L347 1204M750 1330L750 1290M559 1445L587 1396M750 1290L750 1222M817 1372L897 1372M750 1222L812 1222M826 1016L826 1037"/></svg>
+</div>
+
+<header class="bar wide">
+<a class="brand" href="#top" id="top">Sane Exile</a>
+<a href="#keys">Keys</a>
+<a href="#install">Install</a>
+<a href="https://github.com/rafayassine/sane-exile">GitHub</a>
+</header>
+
+<main>
+<div class="wide">
+<div class="say">
+<h1><span>Still sane, exile?</span> Now you are.</h1>
+<p>Prices, loot, your stash, your build and the campaign, over Path of Exile 2. No more alt-tab, no more headache.</p>
+<div class="get">
+<a class="gold" data-get href="https://github.com/rafayassine/sane-exile/releases/latest">Download for Windows</a>
+<span class="quiet" data-version>Free, no account</span>
+</div>
+</div>
+
+<div class="tool" id="tool">
+<div class="names" role="tablist" aria-label="Pages of the menu" aria-orientation="vertical">
+<button role="tab" aria-controls="shots" data-page="strategy">Strategy</button>
+<button role="tab" aria-controls="shots" data-page="build">Build</button>
+<button role="tab" aria-controls="shots" data-page="stash">Stash</button>
+<button role="tab" aria-controls="shots" data-page="trade">Trade</button>
+<button role="tab" aria-controls="shots" data-page="loot-filter">Loot filter</button>
+</div>
+<div class="shots" id="shots" role="tabpanel">
+<img src="images/strategy.webp" width="1266" height="831" alt="The page Strategy: what to buy for ten maps, with the price of each thing" loading="lazy">
+<img src="images/build.webp" width="1266" height="831" alt="The page Build: damage, life, missing resistances, and the stats that would help the most on a ring" loading="lazy">
+<img src="images/stash.webp" width="1266" height="831" alt="The page Stash: 144 to 149 divine orbs, family by family, with the change in seven days">
+<img src="images/trade.webp" width="1266" height="831" alt="The page Trade: a stash tab drawn with what to sell in gold and what to keep in blue" loading="lazy">
+<img src="images/loot-filter.webp" width="1266" height="831" alt="The page Loot filter: hide currency under 2 exalted orbs, gold under 500" loading="lazy">
+</div>
+</div>
+<div class="told">
+<h3 id="name"></h3>
+<p id="told" aria-live="polite"></p>
+<span class="quiet">Click its menu, or press <kbd>Shift + Space</kbd> as in the game</span>
+</div>
+</div>
+
+<section class="part wide count">
+<header>
+<h2>Know what each map gave you</h2>
+<p>It compares your bag before and after the map. Then your stash has the last word: open a tab, and what is in it is checked, item by item.</p>
+</header>
+<ol>
+<li><img src="images/before.webp" width="531" height="105" alt="About 4.88 divine orbs, stash not seen yet" loading="lazy"><span class="quiet"><b>Back in your hideout.</b> Not checked yet, and it says so.</span></li>
+<li><img src="images/after.webp" width="531" height="105" alt="Plus 4.88 divine orbs, checked at 22:35" loading="lazy"><span class="quiet"><b>Your stash is open.</b> Checked, and compared with your average.</span></li>
+</ol>
+</section>
+
+<section class="part wide" id="keys">
+<h2>Mouse on an item, one key</h2>
+<div class="keys">
+<div>
+<section>
+<kbd>Ctrl + D</kbd>
+<h3>What is it worth?</h3>
+<p>Choose the stats that matter and those to avoid. The search goes to the official trade site.</p>
+<img src="images/price-check.webp" width="614" height="775" alt="A price check of gloves, with the stats to search and two offers" loading="lazy">
+</section>
+<section>
+<h3>And its week</h3>
+<p>For currency and omens: the price, how it moved, and how much of it is traded.</p>
+<img src="images/favour.webp" width="614" height="389" alt="Omen of Whittling: 5.41 divine orbs, up 34% in seven days" loading="lazy">
+</section>
+</div>
+<div>
+<section>
+<kbd>Ctrl + G</kbd>
+<h3>Is it better than mine?</h3>
+<p>Path of Building tries it on your character. It comes with the tool, nothing to install.</p>
+<img src="images/better.webp" width="744" height="414" alt="A ring tried in both slots: yes for ring 1, no for ring 2, which would break a resistance" loading="lazy">
+</section>
+<section>
+<h3>Can I run this map?</h3>
+<p>On a waystone, the same key says what each mod costs you in damage and in survival.</p>
+<img src="images/waystone.webp" width="516" height="498" alt="A waystone: 28% less damage on this map, mostly from Temporal Chains" loading="lazy">
+</section>
+</div>
+</div>
+</section>
+
+<section class="part wide">
+<div class="level">
+<header>
+<h2>From level 1 to the maps</h2>
+<p>A card says what to do in each area, then gets out of the way. Your build shows the gems, the gear and the passive points of your level.</p>
+<p class="quiet">Made for a Duelist who plays Eviscerate. The other classes have everything else on this page.</p>
+</header>
+<img src="images/guide.webp" width="591" height="175" alt="Clearfell, act 1: kill Beira of the Rotten Pack, then find the exit to the Grelwood" loading="lazy">
+</div>
+<img class="build" src="images/my-build.webp" width="1316" height="624" alt="The build at level 17: gear, four skills with their supports, and the tree" loading="lazy">
+</section>
+
+<section class="part wide never">
+<header>
+<h2>What it never does</h2>
+<p>An overlay should be clear about what it touches. When it did not see something, it says so.</p>
+</header>
+<dl>
+<div><dt>It never reads the memory of the game</dt><dd>It reads the log that the game writes, the item that you copy, and one picture of your screen when you click in your hideout.</dd></div>
+<div><dt>It never plays, buys or sells for you</dt><dd>It looks up prices when you ask, and shows them. You decide.</dd></div>
+<div><dt>It never sends your maps or your pictures</dt><dd>They stay in its folder. It goes online for prices, searches and new versions, and for a link to your build when you ask for one.</dd></div>
+<div><dt>It never asks an AI</dt><dd>Prices come from the trade site and poe.ninja, figures from Path of Building.</dd></div>
+</dl>
+</section>
+
+<section class="part wide install" id="install">
+<h2>Install it once</h2>
+<ol class="steps">
+<li><b>Extract the zip</b> in a folder that you keep, then start <b>SaneExile.exe</b>.</li>
+<li><b>Windows may warn you</b>: the program is new and not signed. &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;, if you trust it.</li>
+<li><b>In the game</b>: English, and Windowed Fullscreen. The map tracker and the stash need a screen of 1920 &times; 1080.</li>
+<li><b>Enter with your character.</b> A short tour starts by itself. The next versions come with one click.</li>
+</ol>
+<div class="get">
+<a class="gold" data-get href="https://github.com/rafayassine/sane-exile/releases/latest">Download for Windows</a>
+<a href="https://github.com/rafayassine/sane-exile#readme">Every page and every key</a>
+</div>
+</section>
+</main>
+</div>
+
+<footer>
+<div class="wide">
+<p>Calculations: <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">Path of Building Community</a>. Item lists and searches: <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled Exchange 2</a>. Loot filter: <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2">NeverSink</a>. Prices: <a href="https://poe.ninja">poe.ninja</a>. Campaign build: FGKorbyn21. Font: Fontin, by <a href="https://www.exljbris.com">exljbris</a>.</p>
+<p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+</div>
+</footer>
+
+<script>
+const words = {
+  "strategy": ["Strategy", "What to buy, which map to run, how to play it, what to take. Paste the strategy of a streamer or a friend: it is only text."],
+  "build": ["Build", "What is missing, what each item brings, and the stats that would help the most. The search of the trade site opens ready to use."],
+  "stash": ["Stash", "Open your tabs in the game, and they are counted at the prices of today. Each one has the time of its last reading."],
+  "trade": ["Trade", "What to sell, what to keep, what goes to the vendor. “Light up” puts rings on your real stash."],
+  "loot-filter": ["Loot filter", "Hide what is worth less than you want, at the prices of now. One click and the game uses it."],
+};
+const tool = document.getElementById("tool");
+const tabs = [...tool.querySelectorAll("[role=tab]")];
+const shots = [...tool.querySelectorAll(".shots img")];
+function show(place, focus) {
+  tabs.forEach((tab, at) => {
+    tab.setAttribute("aria-selected", at === place);
+    tab.tabIndex = at === place ? 0 : -1;
+    shots[at].classList.toggle("on", at === place);
+  });
+  const [name, told] = words[tabs[place].dataset.page];
+  document.getElementById("name").textContent = name;
+  document.getElementById("told").textContent = told;
+  document.getElementById("shots").scrollLeft = 0;
+  tool.classList.remove("closed");
+  if (focus) tabs[place].focus();
+}
+tabs.forEach((tab, at) => {
+  tab.addEventListener("click", () => show(at));
+  tab.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (step) { event.preventDefault(); show((at + step + tabs.length) % tabs.length, true); }
+  });
+});
+show(2);
+// The other pictures come once the page is there: a click then shows them at once.
+addEventListener("load", () => shots.forEach((shot) => { shot.loading = "eager"; }));
+// As in the game, and only while the menu is on the screen: elsewhere, the key keeps its own use.
+addEventListener("keydown", (event) => {
+  const place = tool.getBoundingClientRect();
+  if (event.code !== "Space" || !event.shiftKey || place.bottom < 80 || place.top > innerHeight - 80) return;
+  event.preventDefault();
+  tool.classList.toggle("closed");
+});
+// The number and the size of the last version, on the page asked by its number: its name may change. Without an answer, the buttons lead to its page.
+fetch("https://api.github.com/repositories/1512196622/releases/latest").then((reply) => reply.json()).then((last) => {
+  const zip = last.assets.find((asset) => asset.name.endsWith(".zip"));
+  document.querySelectorAll("[data-get]").forEach((link) => { link.href = zip.browser_download_url; });
+  document.querySelector("[data-version]").textContent = `Free, no account. ${last.name}, ${Math.round(zip.size / 1e6)} MB`;
+}).catch(() => {});
+</script>
+</body>
+</html>

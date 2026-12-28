@@ -1,15 +1,17 @@
-# Path of Exile 2 tools
+# Sane Exile
+
+*Still sane, exile? Now you are.*
 
 One overlay for Path of Exile 2: what to do in the campaign, what your maps give, what your stash is worth, what to sell, your build, and the price of any item. No account to create, no AI: every figure says where it comes from and when it was read.
 
-**[Download the latest version](../../releases/latest)** (Windows)
+**[Download the latest version](../../releases/latest)** (Windows) · [See the site](https://rafayassine.github.io/sane-exile/)
 
 ![The menu, page Strategy](images/strategy.png)
 
 ## Install
 
 1. Right-click the zip, **Extract All**, in a folder that you keep. Do not start the program from inside the zip.
-2. Double-click `PoE2-Tools.exe`. An icon shows up near the clock, maybe under the arrow `^`.
+2. Double-click `SaneExile.exe`. An icon shows up near the clock, maybe under the arrow `^`.
    Windows may say "Windows protected your PC": the program is new and not signed. If you trust the person who gave it to you: **More info**, then **Run anyway**. Never turn your antivirus off for it.
 3. In the game: **Options, Graphics, Windowed Fullscreen**. The game must be in English. The map tracker needs a screen of 1920 × 1080.
 4. Enter the game with your character. A short tour starts by itself, and you can close it.
