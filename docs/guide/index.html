@@ -116,7 +116,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <a href="#campaign"><span lang="fr">Campagne</span><span lang="en">Campaign</span></a>
 <div class="group"><span lang="fr">Le menu de l'outil</span><span lang="en">The menu of the tool</span></div>
 <a href="#strategy" data-words="stratégie atlas">Strategy</a>
-<a href="#build" data-words="perso équipement character gear">Build</a>
+<a href="#build" data-words="perso équipement guide mobalytics maxroll invocations character gear minions">Build</a>
 <a href="#stash" data-words="coffre valeur value">Stash</a>
 <a href="#trade" data-words="vendre tri coffre sell sort">Trade</a>
 <a href="#filter" data-words="filtre butin">Loot filter</a>
@@ -146,7 +146,9 @@ details > :not(summary) { margin-bottom: 14px; }
 <a class="go" href="#stash"><span><span lang="fr">Connaître la valeur de mon coffre</span><span lang="en">Know what my stash is worth</span></span><kbd>Shift + <span lang="fr">Espace</span><span lang="en">Space</span></kbd></a>
 <a class="go" href="#trade"><span><span lang="fr">Trouver quoi vendre dans mon coffre</span><span lang="en">Find what to sell in my stash</span></span><kbd>Shift + <span lang="fr">Espace</span><span lang="en">Space</span></kbd></a>
 <a class="go" href="#waystones"><span><span lang="fr">Repérer mes bonnes maps d'un coup</span><span lang="en">Spot my good maps at once</span></span><kbd>F4</kbd></a>
+<a class="go" href="#strategy"><span><span lang="fr">Suivre une stratégie, ou créer la mienne</span><span lang="en">Follow a strategy, or make mine</span></span><kbd>Shift + <span lang="fr">Espace</span><span lang="en">Space</span></kbd></a>
 <a class="go" href="#filter"><span><span lang="fr">Cacher le butin qui ne vaut rien</span><span lang="en">Hide the loot that is worth nothing</span></span><kbd>Shift + <span lang="fr">Espace</span><span lang="en">Space</span></kbd></a>
+<a class="go" href="#build"><span><span lang="fr">Suivre le guide d'un build</span><span lang="en">Follow the guide of a build</span></span><kbd>Shift + <span lang="fr">Espace</span><span lang="en">Space</span></kbd></a>
 <a class="go" href="#campaign"><span><span lang="fr">Être guidé dans la campagne</span><span lang="en">Be guided through the campaign</span></span><kbd>F6</kbd></a>
 </div>
 <p class="quiet"><span lang="fr">Cette page s'ouvre depuis l'icône près de l'horloge, <q>How it works</q>, et depuis <q>Settings</q>. Ses images montrent des données inventées.</span><span lang="en">This page opens from the icon near the clock, <q>How it works</q>, and from <q>Settings</q>. Its pictures show invented data.</span></p>
@@ -275,7 +277,8 @@ details > :not(summary) { margin-bottom: 14px; }
 <div><dt class="bad">No</dt><dd>Tu y perds, ou rien ne change.</dd></div>
 </dl>
 <p>Une bague, une épée ou un joyau : une colonne par place, et la meilleure est encadrée.</p>
-<details><summary>Ce qu'il ne juge pas</summary><p>Les fioles, les charms, les invocations et les dégâts dans la durée.</p></details>
+<p>Le chiffre des dégâts est celui de ta gemme principale, invocations comprises. Pour en choisir une autre : <a href="#build">Build</a>, <q>Counted</q>.</p>
+<details><summary>Ce qu'il ne juge pas</summary><p>Les fioles et les charms. Et une gemme dont Path of Building ne calcule pas les dégâts : l'outil le dit, il n'affiche pas zéro.</p></details>
 <details><summary>Ton équipement a changé</summary><p><kbd>Shift + Espace</kbd>, <q>Build</q>, <q>Update my build</q>, puis les étapes à l'écran.</p></details>
 </div>
 <div lang="en">
@@ -287,7 +290,8 @@ details > :not(summary) { margin-bottom: 14px; }
 <div><dt class="bad">No</dt><dd>You lose, or nothing changes.</dd></div>
 </dl>
 <p>A ring, a sword or a jewel: one column for each place, and the best one has a frame.</p>
-<details><summary>What it does not judge</summary><p>Flasks, charms, minions and damage over time.</p></details>
+<p>The damage is the one of your main gem, minions included. To choose another one: <a href="#build">Build</a>, <q>Counted</q>.</p>
+<details><summary>What it does not judge</summary><p>Flasks and charms. And a gem whose damage Path of Building does not calculate: the tool says so, it does not show zero.</p></details>
 <details><summary>Your gear has changed</summary><p><kbd>Shift + Space</kbd>, <q>Build</q>, <q>Update my build</q>, then the steps on the screen.</p></details>
 </div>
 </section>
@@ -333,37 +337,44 @@ details > :not(summary) { margin-bottom: 14px; }
 <section id="page-waystones">
 <h1><span lang="fr">Les bonnes maps d'un coup d'œil</span><span lang="en">The good maps at a glance</span></h1>
 <p class="lead"><span lang="fr">Coffre ouvert, <kbd>F4</kbd> : celles qui te vont s'éclairent.</span><span lang="en">Stash open, <kbd>F4</kbd>: the ones that suit you light up.</span></p>
-<img class="small" src="images/maps-settings.webp" width="666" height="679" alt="Settings, Maps">
 <div lang="fr">
-<p>Choisis une fois dans <q>Settings</q>, <q>Maps</q> : les mods à éviter, les minimums, et les mods que tu veux sur tes tablettes.</p>
+<p>Ce sont les waystones et les tablettes de <a href="#strategy">ta stratégie</a>. Si la recherche est trop longue pour le jeu, le premier appui montre les waystones, le suivant les tablettes.</p>
 <p>Chez un vendeur, la même touche éclaire celles de ta dernière recherche.</p>
+<details><summary>Quand ta stratégie ne choisit rien</summary><p>L'outil prend tes réglages : <q>Settings</q>, <q>Maps</q>. Une nouvelle stratégie part aussi de là.</p><img class="small" src="images/maps-settings.webp" width="666" height="679" alt="Settings, Maps"></details>
 </div>
 <div lang="en">
-<p>Choose once in <q>Settings</q>, <q>Maps</q>: the mods to avoid, the minimums, and the mods that you want on your tablets.</p>
+<p>They are the waystones and the tablets of <a href="#strategy">your strategy</a>. When the search is too long for the game, the first press shows the waystones, the next one the tablets.</p>
 <p>At a vendor, the same key lights up those of your last search.</p>
+<details><summary>When your strategy chooses nothing</summary><p>The tool takes your settings: <q>Settings</q>, <q>Maps</q>. A new strategy starts from them too.</p><img class="small" src="images/maps-settings.webp" width="666" height="679" alt="Settings, Maps"></details>
 </div>
 </section>
 
 <section id="page-campaign">
 <h1><span lang="fr">La campagne</span><span lang="en">The campaign</span></h1>
-<p class="lead"><span lang="fr">Du niveau 1 aux maps, pour un Duelist qui joue Eviscerate.</span><span lang="en">From level 1 to the maps, for a Duelist who plays Eviscerate.</span></p>
+<p class="lead"><span lang="fr">Du niveau 1 aux maps, avec le guide que tu as choisi.</span><span lang="en">From level 1 to the maps, with the guide that you chose.</span></p>
 <img class="small" src="images/guide.webp" width="591" height="175" alt="Clearfell">
 <div lang="fr">
 <p>La carte dit quoi faire dans la zone, puis se réduit quand tu l'as lue. <kbd>F6</kbd> la montre ou la cache.</p>
+<p>En ville, elle montre la nouvelle étape de ton guide : les gemmes à mettre, celles à enlever, les points de l'arbre.</p>
 <p>Pour l'activer : <q>Settings</q>, <q>What you play</q>, <q>Campaign</q>.</p>
+<details><summary>Le guide commence plus tard, ou s'arrête en route</summary><p>La carte le dit, et un clic ouvre la liste des guides. Les zones et les récompenses restent là dans tous les cas.</p></details>
 <h2>Ton build à ton niveau</h2>
 <p><kbd>Ctrl + F6</kbd> : gemmes, équipement et arbre. Clique ce que tu as fait. La souris sur un objet rare dit quelles stats chercher.</p>
+<p>Le guide se choisit dans <a href="#build">Build</a>, <q>My guide</q>. Un guide Eviscerate est fourni pour les Duelists.</p>
 </div>
 <div lang="en">
 <p>The card says what to do in the area, then shrinks when you have read it. <kbd>F6</kbd> shows or hides it.</p>
+<p>In town, it shows the new step of your guide: the gems to put in, those to take out, the points of the tree.</p>
 <p>To turn it on: <q>Settings</q>, <q>What you play</q>, <q>Campaign</q>.</p>
+<details><summary>The guide starts later, or stops on the way</summary><p>The card says so, and one click opens the list of the guides. The zones and the rewards stay there in any case.</p></details>
 <h2>Your build at your level</h2>
 <p><kbd>Ctrl + F6</kbd>: gems, gear and tree. Click what you have done. The mouse on a rare item says which stats to look for.</p>
+<p>The guide is chosen in <a href="#build">Build</a>, <q>My guide</q>. An Eviscerate guide comes with the tool for Duelists.</p>
 </div>
 <img src="images/my-build.webp" width="1316" height="624" alt="Level 17">
 <img src="images/passive-tree.webp" width="1316" height="773" alt="Passive tree">
-<div lang="fr"><details><summary>Aussi dans le jeu</summary><p>Huit arbres passifs dans le Build Planner (touche <kbd>P</kbd>, en haut à gauche), et cinq filtres de butin, de plus en plus stricts.</p></details></div>
-<div lang="en"><details><summary>Also in the game</summary><p>Eight passive trees in the Build Planner (key <kbd>P</kbd>, top left), and five loot filters, each one stricter.</p></details></div>
+<div lang="fr"><details><summary>Aussi dans le jeu</summary><p>Les arbres passifs de ton guide, dans le Build Planner (touche <kbd>P</kbd>, en haut à gauche). Avec le guide Eviscerate : cinq filtres de butin, de plus en plus stricts.</p></details></div>
+<div lang="en"><details><summary>Also in the game</summary><p>The passive trees of your guide, in the Build Planner (key <kbd>P</kbd>, top left). With the Eviscerate guide: five loot filters, each one stricter.</p></details></div>
 </section>
 
 <section id="page-strategy">
@@ -373,18 +384,59 @@ details > :not(summary) { margin-bottom: 14px; }
 <div lang="fr">
 <p><q>Keep on screen</q> garde l'étape affichée pendant la map. <q>Atlas tree</q> ouvre l'arbre d'Atlas.</p>
 <details><summary>La petite carte, en map</summary><img class="small" src="images/play-card.webp" width="374" height="450" alt="Play it"></details>
-<details><summary>Prendre la stratégie d'un autre joueur</summary><p><q>Change strategy</q>, puis <q>Paste a strategy</q>. C'est du texte seulement : rien ne peut s'exécuter. Tu peux aussi écrire la tienne et la partager.</p><img src="images/strategies.webp" width="1266" height="831" alt="Strategies"></details>
+<h2>Créer la tienne</h2>
+<img src="images/make-strategy.webp" width="1266" height="831" alt="New strategy">
+<ol>
+<li><q>All strategies</q>, puis <q>New strategy</q>.</li>
+<li>Clique tes tablettes, leurs mods, ta waystone et tes maps.</li>
+<li><q>Keep it</q> : les recherches de ton coffre sont écrites pour toi.</li>
+</ol>
+<details><summary>L'écrire avec tes mots</summary><p>En bas, <q>Or write it</q> : <q>2 ritual, omens 60, tier 15, forest</q>. Les images se remplissent. Un mot que l'outil ne connaît pas s'affiche en orange : il ne devine jamais.</p></details>
+<details><summary>La donner, ou prendre celle d'un autre</summary><p><q>Share it</q> copie son texte, sans tes gains ni ton coffre. Pour en prendre une : <q>All strategies</q>, puis <q>Paste a strategy</q>. C'est du texte seulement : rien ne peut s'exécuter.</p><img src="images/strategies.webp" width="1266" height="831" alt="All strategies"></details>
 </div>
 <div lang="en">
 <p><q>Keep on screen</q> keeps the step on the screen during the map. <q>Atlas tree</q> opens the Atlas tree.</p>
 <details><summary>The small card, in a map</summary><img class="small" src="images/play-card.webp" width="374" height="450" alt="Play it"></details>
-<details><summary>Take the strategy of another player</summary><p><q>Change strategy</q>, then <q>Paste a strategy</q>. It is only text: nothing in it can run. You can also write yours and share it.</p><img src="images/strategies.webp" width="1266" height="831" alt="Strategies"></details>
+<h2>Make yours</h2>
+<img src="images/make-strategy.webp" width="1266" height="831" alt="New strategy">
+<ol>
+<li><q>All strategies</q>, then <q>New strategy</q>.</li>
+<li>Click your tablets, their mods, your waystone and your maps.</li>
+<li><q>Keep it</q>: the searches of your stash are written for you.</li>
+</ol>
+<details><summary>Write it in your words</summary><p>At the bottom, <q>Or write it</q>: <q>2 ritual, omens 60, tier 15, forest</q>. The pictures fill in. A word that the tool does not know shows in orange: it never guesses.</p></details>
+<details><summary>Give it, or take the one of somebody else</summary><p><q>Share it</q> copies its text, without your gains or your stash. To take one: <q>All strategies</q>, then <q>Paste a strategy</q>. It is only text: nothing in it can run.</p><img src="images/strategies.webp" width="1266" height="831" alt="All strategies"></details>
 </div>
 </section>
 
 <section id="page-build">
 <h1>Build</h1>
-<p class="lead"><span lang="fr">Ce que chaque objet t'apporte, et par quoi le remplacer.</span><span lang="en">What each item gives you, and what to replace it with.</span></p>
+<p class="lead"><span lang="fr">Le guide que tu suis, et ce que chaque objet t'apporte.</span><span lang="en">The guide that you follow, and what each item gives you.</span></p>
+<h2>My guide</h2>
+<img src="images/my-guide.webp" width="1266" height="831" alt="My guide">
+<div lang="fr">
+<ol>
+<li>Ouvre un des sites, choisis un guide et télécharge son fichier. Le nom du bouton est écrit sous chaque site.</li>
+<li>Reviens dans l'outil : le guide est apparu tout seul.</li>
+<li><q>Follow this guide</q> : sa page s'ouvre avec <kbd>Ctrl + F6</kbd>, et son arbre dans le jeu avec <kbd>P</kbd>.</li>
+</ol>
+<details><summary>J'ai un code Path of Building</summary><p><q>Paste a code or a link</q> : le code copié, ou un lien pobb.in.</p></details>
+<details><summary>Mon guide ne commence qu'en fin de jeu</summary><p><q>Before level …</q> : choisis un autre guide pour la campagne. L'outil change tout seul au bon niveau.</p></details>
+<details><summary>Le niveau d'une étape n'est pas le bon</summary><p>Certains guides n'écrivent pas leurs niveaux : l'outil les calcule, et dit comment sous l'étape. Les flèches le corrigent.</p></details>
+<h2>My character</h2>
+</div>
+<div lang="en">
+<ol>
+<li>Open one of the sites, choose a guide and download its file. The name of the button is under each site.</li>
+<li>Come back to the tool: the guide showed up by itself.</li>
+<li><q>Follow this guide</q>: its page opens with <kbd>Ctrl + F6</kbd>, and its tree in the game with <kbd>P</kbd>.</li>
+</ol>
+<details><summary>I have a Path of Building code</summary><p><q>Paste a code or a link</q>: the code that you copied, or a pobb.in link.</p></details>
+<details><summary>My guide only starts in the endgame</summary><p><q>Before level …</q>: choose another guide for the campaign. The tool changes by itself at the right level.</p></details>
+<details><summary>The level of a step is wrong</summary><p>Some guides do not write their levels: the tool works them out, and says how under the step. The arrows correct it.</p></details>
+<h2>My character</h2>
+</div>
+<img src="images/my-character.webp" width="1266" height="831" alt="My character">
 <div lang="fr">
 <ol>
 <li>Tes objets sont rangés du moins utile au plus utile.</li>
@@ -392,6 +444,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <li>Choisis un budget. La recherche du site de vente s'ouvre toute faite.</li>
 <li>Trouvé ? Vérifie avec <kbd>Ctrl + G</kbd> avant d'acheter.</li>
 </ol>
+<p><q>Counted</q> : la gemme qui fait tes dégâts. Pour des invocations, le chiffre est celui d'une seule.</p>
 <p>Ton équipement a changé : <q>Update my build</q>, puis les étapes à l'écran.</p>
 </div>
 <div lang="en">
@@ -401,6 +454,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <li>Choose a budget. The search of the trade site opens ready to use.</li>
 <li>Found one? Check it with <kbd>Ctrl + G</kbd> before you buy.</li>
 </ol>
+<p><q>Counted</q>: the gem that does your damage. For minions, the figure is the one of a single minion.</p>
 <p>Your gear has changed: <q>Update my build</q>, then the steps on the screen.</p>
 </div>
 </section>
@@ -444,7 +498,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <div><dt>My searches</dt><dd>Tes recherches gardées.</dd></div>
 <div><dt>Price checks</dt><dd>Tes derniers prix.</dd></div>
 </dl>
-<details><summary>Pourquoi le premier tri est long</summary><p>Il regarde tes objets un par un, lentement, pour ne pas bloquer tes propres recherches. Ensuite, il ne cherche que ce qui est nouveau. Dès que tu cherches un prix, il s'arrête une minute.</p></details>
+<details><summary>Pourquoi le premier tri est long</summary><p>Il cherche le prix de tout ton coffre : les meilleurs objets d'abord, puis tous les autres. Il va lentement, pour ne pas bloquer tes propres recherches : pour 200 objets, compte environ 4 heures. Tu peux jouer pendant ce temps, et vendre déjà ce qu'il a trouvé. Dès que tu cherches un prix, il s'arrête une minute. Si le site ferme, il attend et reprend tout seul. Ensuite, il ne cherche que ce qui est nouveau.</p></details>
 </div>
 <div lang="en">
 <p><q>Light up</q> puts a ring around these items in your real stash, when you open it. The rings go away after a few seconds.</p>
@@ -455,25 +509,41 @@ details > :not(summary) { margin-bottom: 14px; }
 <div><dt>My searches</dt><dd>The searches that you kept.</dd></div>
 <div><dt>Price checks</dt><dd>Your last prices.</dd></div>
 </dl>
-<details><summary>Why the first sort is long</summary><p>It looks at your items one by one, slowly, to keep the site open for your own searches. After that, it only looks up what is new. As soon as you look up a price, it stops for a minute.</p></details>
+<details><summary>Why the first sort is long</summary><p>It looks up the price of your whole stash: the best items first, then all the others. It goes slowly, to keep the site open for your own searches: for 200 items, count about 4 hours. You can play meanwhile, and already sell what it found. As soon as you look up a price, it stops for a minute. If the site closes, it waits and goes on by itself. After that, it only looks up what is new.</p></details>
 </div>
 </section>
 
 <section id="page-filter">
 <h1>Loot filter</h1>
-<p class="lead"><span lang="fr">Choisis un niveau, cache ce qui ne vaut rien, puis <q>Use it</q>.</span><span lang="en">Choose a level, hide what is worth nothing, then <q>Use it</q>.</span></p>
+<p class="lead"><span lang="fr">Change ton filtre ici, puis <q>Update my filter</q>.</span><span lang="en">Change your filter here, then <q>Update my filter</q>.</span></p>
 <img src="images/loot-filter.webp" width="1266" height="831" alt="Loot filter">
 <div lang="fr">
-<p>Les seuils suivent les prix du moment.</p>
-<p class="doubt">La toute première fois, le jeu répond « Failed to load ». Appuie sur <kbd>O</kbd>, déroule une fois la liste « Item Filter », ferme, puis <q>Use it</q> de nouveau.</p>
-<details><summary>Toujours montrer, ou toujours cacher un objet</summary><p>Copie-le dans le jeu avec <kbd>Ctrl + C</kbd>, puis <q>Add the copied item</q>.</p></details>
-<details><summary>Garder ton propre filtre</summary><p><q>My own</q> : l'outil part de ton fichier, et tes changements s'ajoutent par-dessus.</p></details>
+<p>Ton filtre reste le tien : tes changements s'écrivent dedans, et le jeu recharge le même. L'original est gardé : <q>Remove my changes</q>, puis <q>Update my filter</q>, le rend tel quel.</p>
+<ol>
+<li><q>My own</q> : choisis ton filtre. Sans filtre à toi, prends un des cinq niveaux.</li>
+<li>Clique une famille, puis un objet : <q>Show</q> ou <q>Hide</q>. <q>How it looks</q> change sa taille, ses couleurs, son bruit et son icône sur la carte.</li>
+<li><q>Hide under</q> cache tout ce qui vaut moins, aux prix du moment.</li>
+<li><q>Update my filter</q>.</li>
+</ol>
+<img src="images/loot-filter-item.webp" width="1266" height="831" alt="Loot filter, Currency">
+<p class="doubt">Un filtre jamais ouvert dans le jeu répond « Failed to load ». Appuie sur <kbd>O</kbd>, déroule une fois la liste « Item Filter », ferme, puis recommence.</p>
+<details><summary>Ton équipement et tes bases</summary><p><q>Gear</q> : clique les sortes d'objets, puis choisis la rareté, le niveau, la qualité et les sockets. Pour une base précise, copie-la dans le jeu avec <kbd>Ctrl + C</kbd>, puis <q>Copied item</q>.</p></details>
+<details><summary>Un filtre que tu suis en ligne</summary><p>Le jeu le réécrit à chaque fois : l'outil en fait une copie à toi, et change la copie.</p></details>
+<details><summary>Prendre un autre filtre</summary><p><q>My own</q>, puis <q>Get another filter</q> : les filtres de NeverSink arrivent en un clic. Ceux des streamers s'ouvrent sur le site du jeu : <q>Follow</q>, et ils sont dans ta liste en jeu.</p></details>
 </div>
 <div lang="en">
-<p>The limits follow the prices of now.</p>
-<p class="doubt">The very first time, the game answers “Failed to load”. Press <kbd>O</kbd>, open the list “Item Filter” once, close it, then <q>Use it</q> again.</p>
-<details><summary>Always show, or always hide an item</summary><p>Copy it in the game with <kbd>Ctrl + C</kbd>, then <q>Add the copied item</q>.</p></details>
-<details><summary>Keep your own filter</summary><p><q>My own</q>: the tool starts from your file, and adds your changes on top.</p></details>
+<p>Your filter stays yours: your changes go in it, and the game loads the same one again. The original is kept: <q>Remove my changes</q>, then <q>Update my filter</q>, gives it back as it was.</p>
+<ol>
+<li><q>My own</q>: choose your filter. Without a filter of yours, take one of the five levels.</li>
+<li>Click a family, then an item: <q>Show</q> or <q>Hide</q>. <q>How it looks</q> changes its size, its colours, its sound and its icon on the map.</li>
+<li><q>Hide under</q> hides all that is worth less, at the prices of now.</li>
+<li><q>Update my filter</q>.</li>
+</ol>
+<img src="images/loot-filter-item.webp" width="1266" height="831" alt="Loot filter, Currency">
+<p class="doubt">A filter never opened in the game answers “Failed to load”. Press <kbd>O</kbd>, open the list “Item Filter” once, close it, then try again.</p>
+<details><summary>Your gear and your bases</summary><p><q>Gear</q>: click the kinds of items, then choose the rarity, the level, the quality and the sockets. For one exact base, copy it in the game with <kbd>Ctrl + C</kbd>, then <q>Copied item</q>.</p></details>
+<details><summary>A filter that you follow online</summary><p>The game writes it again every time: the tool makes a copy of yours, and changes the copy.</p></details>
+<details><summary>Get another filter</summary><p><q>My own</q>, then <q>Get another filter</q>: the filters of NeverSink come in one click. Those of the streamers open on the site of the game: <q>Follow</q>, and they are in your list in the game.</p></details>
 </div>
 </section>
 
@@ -482,14 +552,14 @@ details > :not(summary) { margin-bottom: 14px; }
 <p class="lead"><span lang="fr">En bas à gauche du menu. Tout est déjà réglé pour commencer.</span><span lang="en">Bottom left of the menu. Everything is already set to start.</span></p>
 <img class="small" src="images/settings.webp" width="666" height="687" alt="Settings, General">
 <div lang="fr"><dl class="rows">
-<div><dt>General</dt><dd>Campagne ou maps, langue, ligue, taille des fenêtres, compteur, mises à jour.</dd></div>
+<div><dt>General</dt><dd>Campagne ou maps, langue, ligue, taille des fenêtres, compteur, mises à jour. Et ton perso : la résistance au chaos et la rareté que <kbd>Ctrl + G</kbd> ne doit pas te faire perdre.</dd></div>
 <div><dt>Prices</dt><dd>La façon de chercher de <kbd>Ctrl + D</kbd>.</dd></div>
 <div><dt>Maps</dt><dd>Les mods à éviter et ceux que tu veux.</dd></div>
 <div><dt>Stash</dt><dd>Ce qui compte dans la valeur du coffre, et le temps entre deux recherches.</dd></div>
 <div><dt>Keys</dt><dd>Toutes les touches.</dd></div>
 </dl></div>
 <div lang="en"><dl class="rows">
-<div><dt>General</dt><dd>Campaign or maps, language, league, size of the windows, counter, updates.</dd></div>
+<div><dt>General</dt><dd>Campaign or maps, language, league, size of the windows, counter, updates. And your character: the chaos resistance and the rarity that <kbd>Ctrl + G</kbd> must not make you lose.</dd></div>
 <div><dt>Prices</dt><dd>How <kbd>Ctrl + D</kbd> searches.</dd></div>
 <div><dt>Maps</dt><dd>The mods to avoid and those that you want.</dd></div>
 <div><dt>Stash</dt><dd>What counts in the value of the stash, and the time between two searches.</dd></div>
@@ -520,7 +590,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <details><summary>Un onglet pas lu</summary><p>Rouvre-le avec ton sac ouvert à droite.</p></details>
 <details><summary>Ctrl + D ou Ctrl + G ne répond pas</summary><p>Exiled Exchange 2 tient peut-être la touche. Ferme-le, ou change la touche dans <q>Settings</q>, <q>Keys</q>.</p></details>
 <details><summary>Le site de vente demande une pause</summary><p>Attends l'heure affichée, sans relancer de recherche.</p></details>
-<details><summary>« Failed to load » pour le filtre</summary><p>Touche <kbd>O</kbd>, déroule une fois la liste « Item Filter », ferme, puis <q>Use it</q> de nouveau.</p></details>
+<details><summary>« Failed to load » pour le filtre</summary><p>Touche <kbd>O</kbd>, déroule une fois la liste « Item Filter », ferme, puis <q>Update my filter</q> de nouveau.</p></details>
 <details><summary>Un triangle orange près de l'horloge</summary><p>Clique dessus : la raison est en haut. Puis <q>Quit</q>, et relance le programme.</p></details>
 <details><summary>Enlever l'outil</summary><p>Clic sur l'icône, <q>Quit</q>, puis efface son dossier.</p></details>
 </div>
@@ -531,7 +601,7 @@ details > :not(summary) { margin-bottom: 14px; }
 <details><summary>A tab that is not read</summary><p>Open it again with your bag open on the right.</p></details>
 <details><summary>Ctrl + D or Ctrl + G does not answer</summary><p>Exiled Exchange 2 may hold the key. Close it, or change the key in <q>Settings</q>, <q>Keys</q>.</p></details>
 <details><summary>The trade site asks for a break</summary><p>Wait until the hour on the screen, without searching again.</p></details>
-<details><summary>“Failed to load” for the filter</summary><p>Key <kbd>O</kbd>, open the list “Item Filter” once, close it, then <q>Use it</q> again.</p></details>
+<details><summary>“Failed to load” for the filter</summary><p>Key <kbd>O</kbd>, open the list “Item Filter” once, close it, then <q>Update my filter</q> again.</p></details>
 <details><summary>An orange triangle near the clock</summary><p>Click it: the reason is at the top. Then <q>Quit</q>, and start the program again.</p></details>
 <details><summary>Remove the tool</summary><p>Click the icon, <q>Quit</q>, then delete its folder.</p></details>
 </div>
@@ -541,15 +611,15 @@ details > :not(summary) { margin-bottom: 14px; }
 <h1><span lang="fr">Ce qu'il lit, ce qu'il ne fait pas</span><span lang="en">What it reads, what it does not do</span></h1>
 <p class="lead"><span lang="fr">Il ne joue, n'achète et ne vend jamais à ta place. Aucune IA dedans.</span><span lang="en">It never plays, buys or sells for you. No AI inside.</span></p>
 <div lang="fr"><dl class="rows">
-<div><dt>Il lit</dt><dd>Le journal que le jeu écrit, l'objet que tu lui montres, et une image de ton écran quand tu cliques au hideout. Une image au plus par appui.</dd></div>
+<div><dt>Il lit</dt><dd>Le journal que le jeu écrit, l'objet que tu lui montres, et une image de ton écran quand tu cliques au hideout. Une image au plus par appui. Et les guides (fichiers <q>.build</q>) de tes Téléchargements et du dossier BuildPlanner du jeu, rien d'autre dans ces deux dossiers.</dd></div>
 <div><dt>Il ne lit pas</dt><dd>La mémoire du jeu.</dd></div>
-<div><dt>Sur internet</dt><dd>Les prix (site de vente officiel et poe.ninja), et l'annonce d'une nouvelle version.</dd></div>
+<div><dt>Sur internet</dt><dd>Les prix (site de vente officiel et poe.ninja), pobb.in quand tu colles ou copies un lien, et l'annonce d'une nouvelle version.</dd></div>
 <div><dt>Sur ton PC</dt><dd>Tes maps, tes réglages et les images. Celles de ton sac s'effacent après trois jours.</dd></div>
 </dl></div>
 <div lang="en"><dl class="rows">
-<div><dt>It reads</dt><dd>The log file that the game writes, the item that you show it, and a picture of your screen when you click in your hideout. One picture at most for each press.</dd></div>
+<div><dt>It reads</dt><dd>The log file that the game writes, the item that you show it, and a picture of your screen when you click in your hideout. One picture at most for each press. And the guides (<q>.build</q> files) of your Downloads and of the BuildPlanner folder of the game, nothing else in these two folders.</dd></div>
 <div><dt>It does not read</dt><dd>The memory of the game.</dd></div>
-<div><dt>On the internet</dt><dd>The prices (official trade site and poe.ninja), and the news of a new version.</dd></div>
+<div><dt>On the internet</dt><dd>The prices (official trade site and poe.ninja), pobb.in when you paste or copy a link, and the news of a new version.</dd></div>
 <div><dt>On your PC</dt><dd>Your maps, your settings and the pictures. Those of your bag are deleted after three days.</dd></div>
 </dl></div>
 <p class="quiet">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>

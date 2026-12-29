@@ -317,10 +317,10 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 </div>
 <div class="two after" id="strategy" style="--c:var(--gem);grid-template-columns:minmax(0,8fr) minmax(0,5fr)">
 <div>
-<button class="shot cut short" type="button" style="--shape:1030 / 470;--small:1 / .72"><img src="images/strategy.webp" width="1266" height="831" alt="The page Strategy, step 1: what to buy for ten maps, with the price of each thing" data-window></button>
+<button class="shot cut short" type="button" style="--shape:1030 / 470;--small:1 / .72"><img src="images/strategy.webp" width="1266" height="831" alt="The page Strategy: what to buy, and the searches that find it in your stash" data-window></button>
 <div class="switch" role="group" aria-label="The page Strategy">
 <button type="button" aria-pressed="true" data-shot="strategy">What to buy</button>
-<button type="button" aria-pressed="false" data-shot="play">How to play it</button>
+<button type="button" aria-pressed="false" data-shot="create">Make your own</button>
 <button type="button" aria-pressed="false" data-shot="results">What it really pays</button>
 </div>
 </div>
@@ -329,7 +329,7 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <h2>A strategy to follow</h2>
 <p class="lead">What to buy, which map to run, how to play it, what to take. Then what it really paid you, map after map.</p>
 <ul class="points">
-<li><b>From a streamer or a friend</b>: paste their text. It is only text, nothing in it can run.</li>
+<li><b>Six to start with</b>, or make yours, or paste the code of a friend: it is only text, nothing in it can run.</li>
 <li><b id="good">Good maps light up</b>: stash open, press <kbd>F4</kbd>. You choose once the mods to avoid and those you want.</li>
 </ul>
 </div>
@@ -371,13 +371,13 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop rune">Loot filter</span></p>
 <h2>Hide what is worth nothing</h2>
-<p class="lead">Start from a level of NeverSink, or from your own file. Then say what is too cheap for you.</p>
+<p class="lead">It changes your own filter, and one click gives back the file of before. No filter yet? NeverSink comes in one click.</p>
 <ul class="points">
 <li><b>&ldquo;Under 2 exalted&rdquo;</b> follows the prices of now, not a list made last month.</li>
-<li><b>Always show, always hide</b>: copy an item in the game, then add it.</li>
+<li><b>Show, hide, colour, sound</b>: for a whole kind of item, or for one that you copied in the game.</li>
 </ul>
 </div>
-<button class="shot cut" type="button"><img src="images/loot-filter.webp" width="1266" height="831" alt="The page Loot filter: endgame level, currency hidden under 2 exalted orbs, gold hidden under 500" loading="lazy"></button>
+<button class="shot cut" type="button"><img src="images/loot-filter.webp" width="1266" height="831" alt="The page Loot filter: the kinds of items, and what is hidden under your price" loading="lazy"></button>
 </div>
 </section>
 
@@ -388,7 +388,7 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <p class="ask"><span class="drop green">Campaign</span></p>
 <h2>From level 1 to the maps</h2>
 <p class="lead">A card says what to do in each area, then shrinks. Your gems, your gear and your passive points follow your level.</p>
-<p class="note" style="margin-top:16px">Made for one build today: a Duelist who plays Eviscerate. Nothing else on this page is tied to a class.</p>
+<p class="note" style="margin-top:16px">Follow the guide that you want: download its file, and it shows up by itself. One for a Duelist who plays Eviscerate comes with the tool.</p>
 </div>
 <img src="images/guide.webp" width="591" height="175" alt="Clearfell, act 1: kill Beira of the Rotten Pack, then find the exit to the Grelwood" loading="lazy">
 </div>
@@ -458,8 +458,8 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
   const files = {
     before: ["hud-before", "About 4.88 divine orbs for this map. The stash was not seen yet."],
     after: ["hud-after", "Plus 4.88 divine orbs for this map, checked at 22:35. The average is 2.05."],
-    strategy: ["strategy", "The page Strategy, step 1: what to buy for ten maps, with the price of each thing"],
-    play: ["play", "The page Strategy, step 3: how to play the map, in order"],
+    strategy: ["strategy", "The page Strategy: what to buy, and the searches that find it in your stash"],
+    create: ["create", "A new strategy: the tablets, the waystones and the maps, chosen in pictures"],
     results: ["results", "The page Strategy, My results: what each strategy pays for a map and for an hour"],
   };
   const put = (button) => {

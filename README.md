@@ -24,7 +24,7 @@ One overlay for Path of Exile 2: what to do in the campaign, what your maps give
 
 ### Strategy
 
-What to buy, which map to run, how to play it, and what to take as a reward, step by step. You can paste the strategy of somebody else: it is only text.
+What to buy, which map to run, how to play it, and what to take as a reward. Six strategies come with it, and you can make yours in pictures. Two searches find your good waystones and tablets in your stash. **Share it** gives a code that anybody can paste: it is only text.
 
 ### Build
 
@@ -54,7 +54,7 @@ It looks up your rare items on the trade site, slowly enough not to block your o
 
 ![The page Loot filter](images/loot-filter.png)
 
-Start from a filter, then hide what is worth less than you want, at the prices of now. Copy an item in the game to always show it, or always hide it.
+It changes your own filter, the one that you already use, and one click gives back the file of before. Hide what is worth less than you want, at the prices of now. Show, hide, colour or give a sound to each kind of item, or to one item that you copied in the game. No filter yet? The levels of NeverSink come in one click.
 
 ## The price of an item: `Ctrl + D`
 
@@ -70,13 +70,15 @@ Choose the stats that matter and those to avoid, the item level, the sockets. **
 
 ![A card of the guide](images/guide.png)
 
-Made for a Duelist who plays Eviscerate, from level 1 to the maps and the final build. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done.
+From level 1 to the maps, with the build guide that you chose. Download the file of a guide (`.build`) from one of the sites that the tool opens: it shows up by itself in **Build**, **My guide**. A guide for a Duelist who plays Eviscerate comes with the tool. A card says what to do in each area, then shrinks when you have read it. `Ctrl + F6` opens your build: skills, gear and passive tree. Click what you have done.
+
+![The guides that you can follow](images/my-guide.png)
 
 ![My build at level 17](images/my-build.png)
 
 ![The passive tree](images/passive-tree.png)
 
-It also puts two things in `Documents\My Games\Path of Exile 2`: eight passive tree guides for the Build Planner of the game, and five loot filters, each one stricter. If the game answers "Failed to load Item Filter", open its Options, tab Game, once: it reads the folder again.
+It also puts the passive trees of your guide in `Documents\My Games\Path of Exile 2`, for the Build Planner of the game. With the Eviscerate guide, it adds five loot filters, each one stricter. If the game answers "Failed to load Item Filter", open its Options, tab Game, once: it reads the folder again.
 
 ## The keys
 
