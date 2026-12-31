@@ -92,6 +92,7 @@ h1 img { width: min(486px, 100%); height: auto; filter: drop-shadow(0 2px 0 #2b1
 .gem { --t: #14f0f0; --f: #06003c; }
 .green { --t: #7dff59; --f: #003200; }
 .rune { --t: #ffffff; --f: #1c3787; }
+.essence { --t: #ffffff; --f: #f5695a; }
 .drop kbd { color: inherit; background: none; border-color: currentColor; }
 .loot kbd { font-size: 12.5px; }
 .loot a.beam::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 26px; height: 210px; margin-left: -13px; pointer-events: none; opacity: .75;
@@ -224,7 +225,7 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div>
 <h1><img src="images/name.webp" width="1211" height="164" alt="Sane Exile"></h1>
 <p class="slogan"><span>Still sane, exile?</span> Now you are.</p>
-<p>Sane Exile is a free overlay for Path of Exile 2. Press a key, and the answer opens over your game: what an item is worth, if it beats yours, what your maps gave you, what to sell.</p>
+<p>Sane Exile is a free overlay for Path of Exile 2. Press a key and the answer opens over your game: what an item is worth, whether it beats yours, how much your maps made, what to sell.</p>
 <div class="get">
 <a class="gold" data-get data-main href="https://github.com/rafayassine/sane-exile/releases/latest">Download for Windows</a>
 <span class="note" data-version>Free. No account, no ads.</span>
@@ -233,8 +234,8 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <nav class="loot" aria-label="Everything it does">
 <div style="--x:4"><a class="drop divine beam" style="--l:#ff2a1a;--n:1" href="#prices">Price any item <kbd>Ctrl + D</kbd></a><a class="drop chaos beam" style="--l:#ffd21a;--n:2" href="#sell">What should I sell?</a></div>
 <div style="--x:22"><a class="drop rare" style="--n:3" href="#upgrades">Is it better than mine? <kbd>Ctrl + G</kbd></a></div>
-<div style="--x:0"><a class="drop waystone" style="--n:8" href="#waystones">Can I run this map?</a><a class="drop green" style="--n:6" href="#campaign">Campaign guide</a></div>
-<div style="--x:12"><a class="drop alchemy" style="--n:5" href="#maps">What did this map give me?</a></div>
+<div style="--x:0"><a class="drop waystone" style="--n:8" href="#waystones">Can I run this map?</a><a class="drop essence" style="--n:12" href="#craft">What can I craft on this?</a></div>
+<div style="--x:12"><a class="drop alchemy" style="--n:5" href="#maps">What did this map give me?</a><a class="drop green" style="--n:6" href="#campaign">Campaign guide</a></div>
 <div style="--x:38"><a class="drop unique" style="--n:9" href="#replace">What to upgrade first</a></div>
 <div style="--x:2"><a class="drop regal" style="--n:4" href="#stash">What is my stash worth?</a><a class="drop tablet" style="--n:10" href="#good">Good maps light up</a></div>
 <div style="--x:16"><a class="drop gem" style="--n:7" href="#strategy">A strategy to follow</a><a class="drop rune" style="--n:11" href="#filter">A cleaner filter</a></div>
@@ -244,9 +245,9 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 
 <section class="part first" aria-label="How it works">
 <ol class="wide how">
-<li><div class="sign"><kbd>Ctrl + D</kbd></div><h3>Point at an item, press a key</h3><p>Or press <kbd>Shift + Space</kbd> anywhere: the menu opens, with everything in it.</p></li>
-<li><div class="sign"><svg width="64" height="42" viewBox="0 0 64 42" fill="none" stroke="#a29a89" stroke-width="2" aria-hidden="true"><path d="M1 1h62v40H1z"/><path d="M26 8h30v22H26z" fill="#dcc07a" stroke="#dcc07a"/></svg></div><h3>Read it over the game</h3><p>No browser, no second screen. The game stays where it is.</p></li>
-<li><div class="sign"><svg width="64" height="42" viewBox="0 0 64 42" fill="none" stroke="#a29a89" stroke-width="2" aria-hidden="true"><path d="M1 1h62v40H1z"/><path d="m24 21 6 6 11-13" stroke="#dcc07a" stroke-width="3"/></svg></div><h3>Play on</h3><p>Click beside the window, or let go of the key: it is gone.</p></li>
+<li><div class="sign"><kbd>Ctrl + D</kbd></div><h3>Point at an item, press a key</h3><p><kbd>Shift + Space</kbd> opens the menu, where you find everything else.</p></li>
+<li><div class="sign"><svg width="64" height="42" viewBox="0 0 64 42" fill="none" stroke="#a29a89" stroke-width="2" aria-hidden="true"><path d="M1 1h62v40H1z"/><path d="M26 8h30v22H26z" fill="#dcc07a" stroke="#dcc07a"/></svg></div><h3>Read it over the game</h3><p>You don&rsquo;t need a browser or a second screen.</p></li>
+<li><div class="sign"><svg width="64" height="42" viewBox="0 0 64 42" fill="none" stroke="#a29a89" stroke-width="2" aria-hidden="true"><path d="M1 1h62v40H1z"/><path d="m24 21 6 6 11-13" stroke="#dcc07a" stroke-width="3"/></svg></div><h3>Play on</h3><p>Let go of the key, or click beside the window, and it closes.</p></li>
 </ol>
 </section>
 
@@ -255,14 +256,14 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop divine">Prices</span> <kbd>Ctrl + D</kbd></p>
 <h2>What is it worth?</h2>
-<p class="lead">Point at any item. You get the offers of the official trade site for items like yours.</p>
+<p class="lead">Point at an item to see what similar ones are listed for on the official trade site.</p>
 <ul class="points">
-<li><b>You choose what counts</b>: the stats to look for, their minimum, and the ones you refuse.</li>
-<li><b>Currency and omens</b> show their price, their week, and how much is traded.</li>
-<li><b>In front of a Ritual</b>, it says to buy, to defer or to leave.</li>
-<li><b>Too few offers?</b> It says so, instead of giving a wrong price.</li>
+<li>You pick the stats that matter and their minimum. On a waystone, you also pick the mods you refuse.</li>
+<li>For currency and omens, you see the price, how it moved this week and how much is traded.</li>
+<li>At a Ritual, one press prices every reward on the page. For a big one, it tells you how much tribute to pay at most, or to defer it.</li>
+<li>When only a few similar items are listed, it says the price is rough.</li>
 </ul>
-<a class="more" href="guide/index.html#price">Prices, in the guide</a>
+<a class="more" href="guide/index.html#price">More about prices, in the guide</a>
 </div>
 <button class="shot" type="button"><img src="images/price-check.webp" width="614" height="775" alt="Gloves priced at 1 exalted orb, with the stats that were searched and two offers. The tool warns that there are few offers to compare." loading="lazy"></button>
 </div>
@@ -272,25 +273,40 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="wide">
 <p class="ask"><span class="drop rare">Upgrades</span> <kbd>Ctrl + G</kbd></p>
 <h2>Is it better than mine?</h2>
-<p class="lead">Path of Building tries the item on your own character. It comes with the tool: nothing to install.</p>
-<p class="note" style="margin-top:14px">It does not judge flasks, charms, minions and damage over time yet.</p>
+<p class="lead">Path of Building tries the item on your own character. It is included, so there is nothing else to install.</p>
+<p class="note" style="margin-top:14px">Flasks and charms are not judged yet.</p>
 <div class="two" style="grid-template-columns:minmax(0,744fr) minmax(0,516fr);align-items:start;margin-top:44px">
 <figure><button class="shot" type="button"><img src="images/better.webp" width="744" height="414" alt="A ring tried in both slots. Ring 1: yes, 7.1% more damage. Ring 2: no, it would break the fire resistance and the strength." loading="lazy"></button>
-<figcaption><b>Yes, no, or almost.</b> Damage, survival, and what would break: a resistance, an attribute. Each slot is tried.</figcaption></figure>
-<figure id="waystones"><button class="shot" type="button"><img src="images/waystone.webp" width="516" height="498" alt="A waystone: 28% less damage and 10.7% less survival on this map, mostly from Temporal Chains" loading="lazy"></button>
-<figcaption><b>Can I run this map?</b> On a waystone, the same key says what each mod costs you.</figcaption></figure>
+<figcaption><b>Yes, no, or almost.</b> You see the change in damage and survival, and whether a resistance or an attribute would fall too low. A ring is tried in both slots.</figcaption></figure>
+<figure id="waystones"><button class="shot" type="button"><img src="images/waystone.webp" width="516" height="419" alt="A waystone: 31.1% less damage and 6.3% less survival on this map, mostly from Temporal Chains" loading="lazy"></button>
+<figcaption><b>Can I run this map?</b> On a waystone, the same key shows how much damage and survival each mod takes from you.</figcaption></figure>
 </div>
 <div class="two after" id="replace" style="--c:var(--unique);grid-template-columns:minmax(0,8fr) minmax(0,5fr)">
-<button class="shot cut" type="button"><img src="images/build.webp" width="1266" height="831" alt="The page Build: damage, survival and life, the missing resistances, and the stats that would help the most on a ring" loading="lazy"></button>
+<button class="shot cut" type="button"><img src="images/build.webp" width="1266" height="831" alt="The page Build: four pairs of gloves for sale under 50 divine orbs, with the damage and the survival that each would add" loading="lazy"></button>
 <div class="words">
 <p class="ask"><span class="drop unique">Build</span></p>
 <h2>What to upgrade first</h2>
-<p class="lead">Your items, from the least useful to the most useful.</p>
+<p class="lead">See how much each item, gem and passive point could add to your build, and start with the biggest gain.</p>
 <ul class="points">
-<li><b>Open one</b>: the stats that would help you the most in this slot.</li>
-<li><b>Pick a budget</b>: the search opens on the trade site, already filled in.</li>
+<li>Open an item, type a budget and press Find. The tool reads real listings, tries each one on your character and shows those that beat yours.</li>
+<li>If your budget is too low, it tells you where the first real upgrade starts.</li>
+<li>You can also open the same search on the trade site, in your browser.</li>
 </ul>
 </div>
+</div>
+<div class="two after" id="craft" style="--c:var(--chaos);grid-template-columns:minmax(0,5fr) minmax(0,8fr)">
+<div class="words">
+<p class="ask"><span class="drop essence">Craft</span></p>
+<h2>What can I craft on this?</h2>
+<p class="lead">Copy an item in the game and try any currency on it. You practise on a copy: your real item doesn&rsquo;t change.</p>
+<ul class="points">
+<li>Pick the mods you want. The tool looks for the cheapest way to get them, with its chances and its average cost.</li>
+<li>See every mod the item can have, tier by tier.</li>
+<li>Every currency of the game is explained, with what it would do to your item.</li>
+<li>Where nobody knows the real chance, it says &ldquo;chance unknown&rdquo;.</li>
+</ul>
+</div>
+<button class="shot cut" type="button"><img src="images/craft.webp" width="1266" height="831" alt="The page Craft: the mods that you want on an item, and the way to get them with its cost" loading="lazy"></button>
 </div>
 </div>
 </section>
@@ -301,10 +317,10 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop alchemy">Maps</span></p>
 <h2>What did this map give me?</h2>
-<p class="lead">Nothing to press. It compares your bag before and after the map. Then your stash has the last word: each tab that you open corrects the count.</p>
+<p class="lead">You don&rsquo;t press anything. The counter compares your bag before and after the map, then checks the result against each stash tab you open.</p>
 <ul class="points">
-<li><b>Each map</b>: its time, and what it gave, less what it cost.</li>
-<li><b>Your session</b>: the total, and your average.</li>
+<li>For each map: how long it took and what it made, after its cost.</li>
+<li>For the session: your total, your average per map and your divines per hour.</li>
 </ul>
 </div>
 <div>
@@ -327,10 +343,10 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop gem">Strategy</span></p>
 <h2>A strategy to follow</h2>
-<p class="lead">What to buy, which map to run, how to play it, what to take. Then what it really paid you, map after map.</p>
+<p class="lead">It shows what to buy, which map to run, how to play it and what to take. After a few maps, you see what the strategy really pays you.</p>
 <ul class="points">
-<li><b>Six to start with</b>, or make yours, or paste the code of a friend: it is only text, nothing in it can run.</li>
-<li><b id="good">Good maps light up</b>: stash open, press <kbd>F4</kbd>. You choose once the mods to avoid and those you want.</li>
+<li>Make your own with pictures, or paste a friend&rsquo;s code. The code is plain text and cannot run anything.</li>
+<li id="good">Press <kbd>F4</kbd> with your stash open, and the waystones and tablets that suit the strategy light up.</li>
 </ul>
 </div>
 </div>
@@ -343,23 +359,23 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop regal">Stash</span></p>
 <h2>What is my stash worth?</h2>
-<p class="lead">Open your tabs in the game: they are counted by themselves, at the prices of today.</p>
+<p class="lead">Open your tabs in the game and the tool counts them at today&rsquo;s prices.</p>
 <ul class="points">
-<li><b>Family by family</b>, with what went up or down in seven days.</li>
-<li><b>Nothing hidden</b>: each tab says when it was last read. A tab never opened is not counted, and you see it.</li>
+<li>The total is split by kind (currency, omens, runes&hellip;), with how each one moved in seven days.</li>
+<li>Each tab shows when it was last read. One that you never opened is marked, and left out of the total.</li>
 </ul>
 </div>
-<button class="shot cut" type="button"><img src="images/stash.webp" width="1266" height="831" alt="The page Stash: 144 to 149 divine orbs, family by family, with the change in seven days" loading="lazy"></button>
+<button class="shot cut" type="button"><img src="images/stash.webp" width="1266" height="831" alt="The page Stash: 159 to 166 divine orbs, family by family, with the change in seven days" loading="lazy"></button>
 </div>
 <div class="two after" id="sell" style="--c:var(--chaos);grid-template-columns:minmax(0,8fr) minmax(0,5fr)">
 <button class="shot cut" type="button"><img src="images/trade.webp" width="1266" height="831" alt="A stash tab drawn with what to sell in gold and what to keep in blue" loading="lazy"></button>
 <div class="words">
 <p class="ask"><span class="drop chaos">Trade</span></p>
 <h2>What should I sell?</h2>
-<p class="lead">Each tab, drawn: gold to sell, blue to keep, dark for the vendor.</p>
+<p class="lead">Your tab is drawn on the screen: gold for what to sell, blue for what to keep, dark for the vendor.</p>
 <ul class="points">
-<li><b>Light up</b> puts a ring around these items in your real stash.</li>
-<li><b>It takes its time</b>: it looks up your items one by one, so that your own searches stay free.</li>
+<li>Light up puts a ring around these items in your real stash.</li>
+<li>It looks up your items slowly, one by one, so your own searches keep working. A full stash takes a few hours, and you can play meanwhile.</li>
 </ul>
 </div>
 </div>
@@ -371,10 +387,10 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="words">
 <p class="ask"><span class="drop rune">Loot filter</span></p>
 <h2>Hide what is worth nothing</h2>
-<p class="lead">It changes your own filter, and one click gives back the file of before. No filter yet? NeverSink comes in one click.</p>
+<p class="lead">It edits the filter you already use, and one click gives you the original back. If you have none, you can start from NeverSink&rsquo;s.</p>
 <ul class="points">
-<li><b>&ldquo;Under 2 exalted&rdquo;</b> follows the prices of now, not a list made last month.</li>
-<li><b>Show, hide, colour, sound</b>: for a whole kind of item, or for one that you copied in the game.</li>
+<li>Hide everything under 2 exalted, for example, at today&rsquo;s prices.</li>
+<li>Change the colour, the size or the sound of a whole kind of item, or of a single one that you copied in the game.</li>
 </ul>
 </div>
 <button class="shot cut" type="button"><img src="images/loot-filter.webp" width="1266" height="831" alt="The page Loot filter: the kinds of items, and what is hidden under your price" loading="lazy"></button>
@@ -387,8 +403,8 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div>
 <p class="ask"><span class="drop green">Campaign</span></p>
 <h2>From level 1 to the maps</h2>
-<p class="lead">A card says what to do in each area, then shrinks. Your gems, your gear and your passive points follow your level.</p>
-<p class="note" style="margin-top:16px">Follow the guide that you want: download its file, and it shows up by itself. One for a Duelist who plays Eviscerate comes with the tool.</p>
+<p class="lead">A small card tells you what to do in each area. Your gems, gear and passive points follow your level.</p>
+<p class="note" style="margin-top:16px">Use the build guide you like: download its file and it shows up in the tool. An Eviscerate guide for Duelists is included.</p>
 </div>
 <img src="images/guide.webp" width="591" height="175" alt="Clearfell, act 1: kill Beira of the Rotten Pack, then find the exit to the Grelwood" loading="lazy">
 </div>
@@ -399,18 +415,19 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <section class="part band safe" id="safe">
 <div class="wide">
 <h2>Is it safe? Is it allowed?</h2>
-<p class="lead">Grinding Gear Games approves no tool, so no tool can promise more. This one is made to stay within their rules.</p>
+<p class="lead">Grinding Gear Games doesn&rsquo;t approve any tool, so nobody can promise you that one is allowed. Here is what this one does, and what it doesn&rsquo;t.</p>
 <dl>
-<div><dt>It never reads the memory of the game</dt><dd>It reads the log that the game writes, the item that you copy, and a picture of your screen when you click in your hideout: one at most for each press.</dd></div>
-<div><dt>It never plays for you</dt><dd>It does not buy, sell or move anything. It shows, you decide.</dd></div>
-<div><dt>It asks for no password</dt><dd>No account to create, none to link. Your maps, your settings and the pictures stay on your PC. Those of your bag are deleted after three days.</dd></div>
-<div><dt>It does not guess</dt><dd>Prices come from the trade site and poe.ninja, figures from Path of Building, none from an AI. When it does not know, it says so.</dd></div>
+<div><dt>It never reads the memory of the game</dt><dd>It reads the log file that the game writes, the item you copy, and a picture of your screen when you click in your hideout, at most one per click.</dd></div>
+<div><dt>It never plays for you</dt><dd>It doesn&rsquo;t buy, sell or move anything.</dd></div>
+<div><dt>It asks for no password</dt><dd>You don&rsquo;t create an account or link yours. Your maps, settings and pictures stay on your PC, and the pictures of your bag are deleted after three days.</dd></div>
+<div><dt>It searches the trade site slowly</dt><dd>A price check sends one search when you press the key. Sorting your stash sends many, one after the other, and only when you ask for it. Like other price checkers, it uses the searches of the trade site itself, which Grinding Gear Games hasn&rsquo;t approved.</dd></div>
+<div><dt>Its numbers have a source</dt><dd>Prices come from the trade site and poe.ninja, and build figures from Path of Building. There is no AI inside. When a price or a chance is unknown, it says so.</dd></div>
 </dl>
 <div class="faq">
-<details><summary>Why does Windows warn me?</summary><p>The program is new, and it is not signed: a signature is paid for each year. Windows says so for every program of this kind. The SHA-256 of the download is on its page, and you can have the file checked by the site of your choice.</p></details>
-<details><summary>What do I need?</summary><p>Windows, and the game in English, in Windowed Fullscreen. The map counter and the reading of the stash need a screen of 1920 &times; 1080. It was made and tried with the Steam version.</p></details>
-<details><summary>When does it go online?</summary><p>For prices, to read what you have for sale when you ask for it, to look for a new version, and to make a link to your build when you ask for one.</p></details>
-<details><summary>How do I remove it?</summary><p>Click its icon, Quit, then delete its folder.</p></details>
+<details><summary>Why does Windows warn me?</summary><p>Because the program is not signed. A signature costs money every year, and Windows warns about every new program without one. The SHA-256 of the file is on the download page if you want to check it.</p></details>
+<details><summary>What do I need?</summary><p>Windows, and the game in English and in Windowed Fullscreen. The map counter and the stash page need a 1920 &times; 1080 screen. It has only been tested with the Steam version.</p></details>
+<details><summary>When does it go online?</summary><p>To get prices, to check for a new version, and when you ask for it: to read what you have for sale, or to make a link to your build.</p></details>
+<details><summary>How do I remove it?</summary><p>Click its icon near the clock, choose Quit, then delete its folder.</p></details>
 </div>
 </div>
 </section>
@@ -419,10 +436,10 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 <div class="wide">
 <h2>Ready in two minutes</h2>
 <ol>
-<li><b>Extract the zip</b> in a folder that you keep, then start SaneExile.exe.</li>
-<li><b>Windows warns you?</b> &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;, if you trust it.</li>
-<li><b>In the game</b>: English, and Windowed Fullscreen.</li>
-<li><b>Enter with your character.</b> A short tour starts by itself.</li>
+<li>Extract the zip in a folder that you will keep, then start SaneExile.exe.</li>
+<li>If Windows warns you and you trust the program, click &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</li>
+<li>Set the game to English and to Windowed Fullscreen.</li>
+<li>Enter the game with your character. A short tour starts.</li>
 </ol>
 <div class="get">
 <a class="gold" data-get data-main href="https://github.com/rafayassine/sane-exile/releases/latest">Download for Windows</a>
@@ -434,9 +451,9 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 
 <footer>
 <div class="wide">
-<p><a href="guide/index.html">The guide</a>, in English and in French. <a href="https://github.com/rafayassine/sane-exile">GitHub</a>, for each version and its news.</p>
-<p>Calculations: <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">Path of Building Community</a>. Item lists and searches: <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled Exchange 2</a>. Loot filter: <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2">NeverSink</a>. Prices: <a href="https://poe.ninja">poe.ninja</a>. Campaign build: FGKorbyn21. Titles: Fontin, by <a href="https://www.exljbris.com">exljbris</a>.</p>
-<p>The pictures show invented data. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p><a href="guide/index.html">The guide</a>, in English and French. What changed in each version is on <a href="https://github.com/rafayassine/sane-exile">GitHub</a>.</p>
+<p>Calculations: <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">Path of Building Community</a>. Item lists and searches: <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled Exchange 2</a>. Loot filter: <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2">NeverSink</a>. Prices: <a href="https://poe.ninja">poe.ninja</a>. Craft: lists from <a href="https://poe2db.tw">poe2db</a> (CC BY-NC-SA 3.0) and <a href="https://github.com/repoe-fork/poe2">RePoE</a>, weights measured by Krakenbul and the Prohibited Library, published by poe2db and <a href="https://www.craftofexile.com">Craft of Exile</a>. Campaign build: FGKorbyn21. Titles: Fontin, by <a href="https://www.exljbris.com">exljbris</a>.</p>
+<p>The characters and the stashes in the pictures are invented. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
 </div>
 </footer>
 
@@ -456,8 +473,8 @@ dialog img { max-height: 92vh; width: auto; cursor: zoom-out; }
 
   // Two or three pictures in the same place.
   const files = {
-    before: ["hud-before", "About 4.88 divine orbs for this map. The stash was not seen yet."],
-    after: ["hud-after", "Plus 4.88 divine orbs for this map, checked at 22:35. The average is 2.05."],
+    before: ["hud-before", "About 4.88 divine orbs for this map. Some stash tabs are still to open."],
+    after: ["hud-after", "Plus 4.88 divine orbs for this map. The average is 2.05, and the session makes 12.9 an hour."],
     strategy: ["strategy", "The page Strategy: what to buy, and the searches that find it in your stash"],
     create: ["create", "A new strategy: the tablets, the waystones and the maps, chosen in pictures"],
     results: ["results", "The page Strategy, My results: what each strategy pays for a map and for an hour"],
